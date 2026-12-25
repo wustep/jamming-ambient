@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
 
-// Added to a home screen, Jamming opens like an app: its own icon and name, no browser bar.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Jamming",
-    short_name: "Jamming",
-    description: "A band of doodled animals that improvise music together.",
+    name: "Jamming Ambient",
+    short_name: "Jamming Ambient",
+    description: "An endless lakeside post-rock concert for eleven animals and three loop pedals.",
     start_url: "/",
     display: "standalone",
     background_color: "#f6f0e1",

@@ -1,5 +1,5 @@
 {
-  "name": "jamming",
+  "name": "jamming-ambient",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -17,7 +17,7 @@
     "@ai-sdk/anthropic": "^4.0.79",
     "@ai-sdk/gateway": "^4.0.111",
     "ai": "^7.0.138",
-    "next": "16.4.2",
+    "next": "16.4.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "roughjs": "^4.6.6",
@@ -32,7 +32,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "vite": "^8.3.5",

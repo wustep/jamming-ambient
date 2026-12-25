@@ -717,6 +717,49 @@ const GTR_Y = (i: number) => 3.75 - i * 1.5;
 const GTR_NUT = 104;
 const GTR_BRIDGE = -30;
 
+// The three electric players use the same bridge, scale length and picking
+// positions as the acoustic, with their own finishes and a pair of pickups.
+const FINISH: Partial<Record<RigCtx["animal"], [string, string]>> = {
+  fox: ["#64b6ad", "#258683"],
+  cat: ["#ffc761", "#e48735"],
+  elephant: ["#e97861", "#bf423f"],
+};
+
+function GuitarBody({ animal, seed: s }: { animal: RigCtx["animal"]; seed: number }) {
+  const finish = FINISH[animal];
+  if (finish) {
+    return (
+      <>
+        <S
+          d="M-47 2 C-47 -19 -32 -29 -13 -23 Q-2 -16 9 -20 C26 -27 36 -20 33 -17 Q18 -16 24 -6 L29 5 Q21 15 31 16 C38 19 19 25 7 19 Q-1 15 -13 22 C-32 29 -47 21 -47 2 Z"
+          ink={BOARD} base={finish[0]} hatch={finish[1]} seed={s} rough={0.68} gap={3}
+        />
+        <path d="M-24 -11 Q-6 -9 20 -16 L28 -6 L28 6 Q16 17 -8 14 L-24 8Z" fill="#fff3cf" stroke={BOARD} strokeWidth={1} />
+        <path d="M-17 -7 v14 M11 -7 v14" stroke={BOARD} strokeWidth={5} strokeLinecap="round" />
+        <path d="M-36 -3 Q-34 -15 -23 -16" fill="none" stroke="#fff9d4" strokeWidth={2} strokeLinecap="round" />
+        <path d="M-23 14 h0.1 M-15 17 h0.1" stroke={BOARD} strokeWidth={5} strokeLinecap="round" />
+      </>
+    );
+  }
+  return (
+    <>
+      <S
+        d="M-44 0 C-44 -24 -22 -26 -12 -18 C-6 -14 -2 -14 4 -16 C14 -22 28 -18 28 0 C28 18 14 22 4 16 C-2 14 -6 14 -12 18 C-22 26 -44 24 -44 0 Z"
+        ink={WOOD_INK}
+        base="#f3cf8e"
+        hatch="#d9a65a"
+        seed={s}
+        gap={3.2}
+        rough={0.75}
+      />
+      {/* the pickguard, the rosette round the sound hole, and the bridge */}
+      <path d="M8 6.5 C14 7 19 9 19 13.5 C13 18 6 15 1 11.5 C3 10.4 6 8.8 8 6.5 Z" fill="#8a4a24" fillOpacity={0.75} />
+      <circle cx={4} cy={0} r={9} fill="none" stroke={WOOD_INK} strokeWidth={1.1} strokeOpacity={0.8} />
+      <circle cx={4} cy={0} r={6.6} fill="#3b2a1a" />
+    </>
+  );
+}
+
 export const guitar: Rig = {
   follow: "char",
   arm: { reach: 60 },
@@ -725,19 +768,7 @@ export const guitar: Rig = {
     return {
       front: (
         <g ref={c.bag.r("inst")}>
-          <S
-            d="M-44 0 C-44 -24 -22 -26 -12 -18 C-6 -14 -2 -14 4 -16 C14 -22 28 -18 28 0 C28 18 14 22 4 16 C-2 14 -6 14 -12 18 C-22 26 -44 24 -44 0 Z"
-            ink={WOOD_INK}
-            base="#f3cf8e"
-            hatch="#d9a65a"
-            seed={s}
-            gap={3.2}
-            rough={0.75}
-          />
-          {/* the pickguard, the rosette round the sound hole, and the bridge */}
-          <path d="M8 6.5 C14 7 19 9 19 13.5 C13 18 6 15 1 11.5 C3 10.4 6 8.8 8 6.5 Z" fill="#8a4a24" fillOpacity={0.75} />
-          <circle cx={4} cy={0} r={9} fill="none" stroke={WOOD_INK} strokeWidth={1.1} strokeOpacity={0.8} />
-          <circle cx={4} cy={0} r={6.6} fill="#3b2a1a" />
+          <GuitarBody animal={c.animal} seed={s} />
           <path d="M26 -4.2 L104 -3.4 L104 3.4 L26 4.2 Z" fill="#6b3a12" />
           <path d={Array.from({ length: 10 }, (_, i) => `M${(GTR_NUT - 134 * stopFrac(i + 1)).toFixed(1)} -3.8 v7.6`).join(" ")} stroke="#c9c5d6" strokeWidth={0.8} />
           <path d="M-33.5 -7.5 L-27 -7 V7 L-33.5 7.5 Z" fill="#3b2a1a" stroke="#3b2a1a" strokeWidth={0.8} strokeLinejoin="round" />

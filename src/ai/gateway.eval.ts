@@ -8,7 +8,7 @@
 import { loadEnvFile } from "node:process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, it, vi } from "vitest";
-import { POST } from "@/app/api/llm/route";
+import { POST } from "@/app/_jamming/api/llm/route";
 import { defaultMembers, INSTRUMENTS } from "@/music/instruments";
 import { defaultSettings } from "@/music/local";
 import { isFeaturedRole } from "@/music/realize";
